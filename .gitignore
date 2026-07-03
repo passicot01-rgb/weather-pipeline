@@ -1,0 +1,10 @@
+# Credenciales y configuración local
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Datos locales (si algún día exportas CSVs de prueba)
+*.csv
+data/
