@@ -10,6 +10,23 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./postgres/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  first_ingestion:
+    build: ./ingestion
+    container_name: weather-first-ingestion
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+    command: python first_ingestion.py
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
