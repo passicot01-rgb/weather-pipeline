@@ -8,3 +8,7 @@ __pycache__/
 # Datos locales (si algún día exportas CSVs de prueba)
 *.csv
 data/
+
+# Artefactos de DBT
+dbt/target/
+dbt/logs/
