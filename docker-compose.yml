@@ -27,20 +27,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-
-  continuous_ingestion:
-    build: ./ingestion
-    container_name: weather-continuous-ingestion
-    env_file:
-      - .env
-    environment:
-      DB_HOST: postgres
-      INGESTION_INTERVAL: 60
-    command: python continuous_ingestion.py
-    restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
   dbt:
     build: ./dbt
     container_name: weather-dbt
@@ -55,7 +41,26 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+  airflow:
+    build: ./airflow
+    container_name: weather-airflow
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./dbt:/dbt
+      - ./ingestion:/ingestion
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
-
