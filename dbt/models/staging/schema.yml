@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: "Observaciones meteorológicas desanidadas y tipadas desde raw"
+    columns:
+      - name: id
+        description: "Identificador de la fila de ingesta"
+        tests:
+          - not_null
+          - unique
+      - name: observed_at
+        description: "Momento de la observación según la API"
+        tests:
+          - not_null
+      - name: temperature_c
+        description: "Temperatura en grados Celsius"
+        tests:
+          - not_null
