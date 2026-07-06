@@ -41,6 +41,21 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+  dbt:
+    build: ./dbt
+    container_name: weather-dbt
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DBT_PROFILES_DIR: /dbt
+    volumes:
+      - ./dbt:/dbt
+    entrypoint: ["sleep", "infinity"]
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
+

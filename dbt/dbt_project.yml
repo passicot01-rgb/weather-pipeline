@@ -1,0 +1,14 @@
+name: weather_pipeline
+version: "1.0.0"
+profile: weather
+
+model-paths: ["models"]
+
+models:
+  weather_pipeline:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
