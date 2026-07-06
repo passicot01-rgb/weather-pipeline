@@ -1,1 +1,1 @@
-{"_invocation_id": "a78cbe07-f0af-4c19-8441-ec26a31c156e", "linked": {"0": {"name": "source.weather_pipeline.raw.weather_api", "type": "source", "succ": [1]}, "1": {"name": "model.weather_pipeline.stg_weather", "type": "model"}}}
+{"_invocation_id": "99df722c-e06e-42dc-b0dc-9dcbec26d1ae", "linked": {"0": {"name": "source.weather_pipeline.raw.weather_api", "type": "source", "succ": [1]}, "1": {"name": "model.weather_pipeline.stg_weather", "type": "model", "succ": [2]}, "2": {"name": "model.weather_pipeline.mart_weather_hourly", "type": "model"}}}
